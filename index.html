@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alessandro Ortiz — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14171f;
+    --bg-soft: #1b1f2a;
+    --amber: #f2a93b;
+    --amber-dim: #8a6423;
+    --paper: #ede9df;
+    --ink: #e9e6dd;
+    --ink-dim: #9098a8;
+    --line: #2b3040;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: var(--amber); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 6rem;
+  }
+
+  /* Header: gas-station sign motif */
+  header{
+    position: relative;
+    padding-bottom: 2.5rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.1rem;
+  }
+  .eyebrow::before{
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 8px 1px var(--amber);
+    display: inline-block;
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink{
+    0%, 100%{ opacity: 1; }
+    50%{ opacity: 0.35; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow::before{ animation: none; }
+  }
+  h1{
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--paper);
+  }
+  .role-line{
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+    margin-top: 0.85rem;
+  }
+  .contact{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    margin-top: 1.4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--ink-dim);
+  }
+  .contact span{ color: var(--ink); }
+
+  /* section headings */
+  h2{
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.3rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+  h2::after{
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  section{ margin-bottom: 3.2rem; }
+
+  .objective{
+    font-size: 1.05rem;
+    color: var(--ink);
+    max-width: 60ch;
+  }
+
+  /* Experience as a shift log / receipt */
+  .job{
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .job:first-of-type{ padding-top: 0; }
+  .job:last-of-type{ border-bottom: none; }
+  .job-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .job-title{
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--paper);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  .job-title .co{ color: var(--amber); }
+  .job-dates{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-dim);
+    white-space: nowrap;
+  }
+  .job ul{
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .job li{
+    position: relative;
+    padding-left: 1.3rem;
+    font-size: 0.95rem;
+    color: var(--ink-dim);
+  }
+  .job li::before{
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--amber-dim);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* Education */
+  .edu-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .edu-item:last-child{ border-bottom: none; }
+  .edu-name{
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--paper);
+  }
+  .edu-sub{
+    font-size: 0.88rem;
+    color: var(--ink-dim);
+    display: block;
+    margin-top: 0.15rem;
+  }
+  .edu-date{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+
+  /* Skills as tags */
+  .tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .tag{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 0.45rem 0.85rem;
+    border-radius: 3px;
+    background: var(--bg-soft);
+  }
+
+  footer{
+    margin-top: 4rem;
+    padding-top: 1.6rem;
+    border-top: 1px dashed var(--line);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-dim);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 480px){
+    .wrap{ padding: 3.5rem 1.2rem 4rem; }
+    .job-head, .edu-item{ flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Open · Overnight &amp; Full‑Time Availability</div>
+    <h1>Alessandro Ortiz</h1>
+    <div class="role-line">Retail &amp; Food Service — plus IT, Data &amp; Automation Work</div>
+    <div class="contact">
+      <span>937‑204‑8809</span>
+      <span>ortizale045@gmail.com</span>
+      <span>Centerville, OH</span>
+      <span><a href="https://aortiz-net.github.io" target="_blank" rel="noopener">aortiz-net.github.io</a></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Objective</h2>
+    <p class="objective">Reliable, customer-focused worker looking for retail or food service hours, part-time or full-time. Comfortable on registers, on my feet during busy rushes, and picking up new procedures fast. Also pursuing an IT degree with hands-on coursework in networking, databases, and data analysis — available for technical or freelance data/automation work alongside retail hours.</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Overnight Store Associate <span class="co">— Sheetz</span></span>
+        <span class="job-dates">JUN 2026 – AUG 2026</span>
+      </div>
+      <ul>
+        <li>Ran the register, handled food orders, and restocked shelves during the overnight shift.</li>
+        <li>Kept the store running solo or with one other person during slow hours — closing tasks, cleaning, inventory checks.</li>
+        <li>Handled cash drops and till counts accurately at shift change.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Snack Bar Attendant <span class="co">— HMSHost</span></span>
+        <span class="job-dates">JAN 2025 – MAY 2025</span>
+      </div>
+      <ul>
+        <li>Prepared and served food in a fast-paced travel location, following food safety standards.</li>
+        <li>Operated the register and balanced the drawer at the end of shifts.</li>
+        <li>Restocked supplies and helped teammates keep the line moving during rushes.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Courtesy Clerk <span class="co">— Kroger Co.</span></span>
+        <span class="job-dates">JUN 2021 – AUG 2022</span>
+      </div>
+      <ul>
+        <li>Bagged groceries carefully while keeping checkout lines moving smoothly.</li>
+        <li>Collected carts from the lot in all weather conditions.</li>
+        <li>Trained new hires on daily routines and supported teamwork on the floor.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <span class="job-title">Seasonal Associate <span class="co">— Kohl's</span></span>
+        <span class="job-dates">NOV 2021 – DEC 2021</span>
+      </div>
+      <ul>
+        <li>Picked, packed, and shipped online orders during the holiday rush.</li>
+        <li>Restocked and straightened shelves so merchandise stayed easy to find.</li>
+        <li>Helped customers locate items and answered questions on the floor.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="edu-item">
+      <div>
+        <span class="edu-name">Sinclair Community College</span>
+        <span class="edu-sub">Associate of Applied Science, Information Technology — in progress</span>
+      </div>
+      <span class="edu-date">EXPECTED 2027</span>
+    </div>
+    <div class="edu-item">
+      <div>
+        <span class="edu-name">Centerville High School</span>
+        <span class="edu-sub">Diploma</span>
+      </div>
+      <span class="edu-date">2024</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="tags">
+      <span class="tag">Database management</span>
+      <span class="tag">Networking fundamentals (NAT, VLANs, ACLs)</span>
+      <span class="tag">Data literacy &amp; analysis</span>
+      <span class="tag">GNS3 · VyOS · pfSense</span>
+      <span class="tag">C++ fundamentals</span>
+      <span class="tag">Excel / Access</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Retail &amp; Service Skills</h2>
+    <div class="tags">
+      <span class="tag">Register operation &amp; cash handling</span>
+      <span class="tag">Food safety &amp; prep</span>
+      <span class="tag">Fast-paced multitasking</span>
+      <span class="tag">Overnight &amp; weekend availability</span>
+      <span class="tag">Comfortable working solo shifts</span>
+      <span class="tag">Dependable &amp; punctual</span>
+      <span class="tag">Problem-solving</span>
+      <span class="tag">Team training &amp; support</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>Alessandro Ortiz — Resume</span>
+    <span>Updated Aug 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
